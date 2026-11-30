@@ -16,7 +16,7 @@ registration, or API key was required.
 **Download date:** 2026-09-27
 
 **License:** NYC Open Data is published under the terms described at
-https://opendata.cityofnewyork.us/overview/ — the data is made available by NYC
+https://opendata.cityofnewyork.us/overview/; the data is made available by NYC
 Open Data for public use, free of charge, without restriction, subject to the
 portal's Terms of Use (https://www1.nyc.gov/home/terms-of-use.page). No
 attribution beyond citing NYC Open Data / NYC Department of Finance is required.
@@ -36,8 +36,8 @@ NYC Citywide Rolling Calendar Sales dataset instead, per the fallback options
 specified for this task. The dataset is structurally very similar (individual
 real-estate transactions with location, property type, building
 characteristics, sale price and sale date), which lets the same analytical
-approach — price per unit area by micro-market and property type, year-over-year
-trend, transaction-volume leaders, and window-function rankings — carry over
+approach; price per unit area by micro-market and property type, year-over-year
+trend, transaction-volume leaders, and window-function rankings; carry over
 directly. All SQL in this repo is written in portable, standard SQL (see the
 README) so it can be re-pointed at Dubai Land Department data later if that
 portal becomes reachable.

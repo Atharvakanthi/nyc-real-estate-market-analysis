@@ -9,7 +9,7 @@ Independent market research analyzing residential and commercial real estate
 transactions across New York City's five boroughs, using publicly available
 NYC Department of Finance sales records.
 
-## a) Business framing — what question this answers, and for whom
+## a) Business framing: what question this answers, and for whom
 
 This project answers a core real-estate market question: **where are prices
 rising fastest, which micro-markets trade the most volume, and how does price
@@ -63,7 +63,7 @@ used instead of the originally targeted Dubai Land Department data.
 The initial target for this project was Dubai Land Department transaction
 data via the Dubai Pulse open-data portal. From this build environment,
 `https://www.dubaipulse.gov.ae` timed out on connection and
-`https://dubaipulse.gov.ai` failed DNS resolution — both were tested directly
+`https://dubaipulse.gov.ai` failed DNS resolution; both were tested directly
 before falling back. NYC Open Data's Citywide Rolling Calendar Sales dataset
 was substituted: it is structurally very similar (individual real-estate
 transactions with location, building type, square footage, and sale price/date),
@@ -78,13 +78,13 @@ Department data later if desired.
 1. Cast all text-typed source columns to proper numeric/date types, stripping
    thousands-separator commas (e.g., `"1,495"` → `1495`).
 2. Drop transactions with no sale price or an implausible sale price
-   (`<= $1,000`) — NYC deed-transfer records include many `$0`/`$1` "sales"
+   (`<= $1,000`); NYC deed-transfer records include many `$0`/`$1` "sales"
    between family members, foreclosures, or corporate ownership transfers that
    are not arm's-length market transactions.
 3. Drop rows with no usable gross square footage, since price-per-square-foot
    analysis is meaningless without it (common for some condo/co-op rows in the
    source data, which is why the clean row count is materially smaller than
-   the raw row count — see below).
+   the raw row count; see below).
 4. De-duplicate on `(borough, block, lot, apartment_number, sale_date,
    sale_price)` using `ROW_NUMBER()`, since the source occasionally repeats a
    transaction across export batches.
@@ -101,13 +101,13 @@ Department data later if desired.
   median price-per-sqft for a borough, versus the prior calendar year.
 
 Of the 120,080 sampled rows, 38,902 (~32%) pass all cleaning filters and are
-used for analysis — the SQL layer intentionally keeps the raw and cleaned
+used for analysis; the SQL layer intentionally keeps the raw and cleaned
 tables separate so this filtering rate is auditable.
 
 ## d) Exact reproduction commands
 
 ```bash
-# 1. Re-download the full dataset (optional — a sample is already committed)
+# 1. Re-download the full dataset (optional - a sample is already committed)
 python3 -c "
 import requests, csv
 BASE = 'https://data.cityofnewyork.us/resource/w2pb-icbu.json'
@@ -147,13 +147,13 @@ for f in ['sql/00_load_raw.sql','sql/01_cleaning_and_dedup.sql',
 python3 dashboard/build_dashboard.py   # regenerates dashboard/market_dashboard.html
 
 # 5. Open the dashboard
-# Just open dashboard/market_dashboard.html directly in any browser — no server needed.
+# Just open dashboard/market_dashboard.html directly in any browser - no server needed.
 ```
 
 All SQL in `sql/` is written in **PostgreSQL dialect** (standard ANSI window
 functions, `PERCENTILE_CONT`, `ROW_NUMBER()`, `RANK()`, `LAG()`), with the sole
 exception of `sql/00_load_raw.sql`, which uses DuckDB's `read_csv_auto()` for
-convenient local ingestion — that one file is clearly marked as DuckDB-specific;
+convenient local ingestion; that one file is clearly marked as DuckDB-specific;
 everything downstream of it is portable and was validated to run unmodified
 against a local DuckDB instance loaded from the real downloaded CSV (DuckDB's
 SQL engine is largely Postgres-compatible for these constructs). If loading
@@ -171,9 +171,9 @@ each query's output.
 `dashboard/market_dashboard.html` is a single self-contained HTML file
 (Plotly.js loaded from CDN, all data embedded) with three sections.
 
-**Market Overview** presents headline KPIs — total transactions, total sales
+**Market Overview** presents headline KPIs; total transactions, total sales
 value, median sale price, average price per square foot, years covered, and
-neighborhood count — followed by a bar chart and table comparing the five
+neighborhood count; followed by a bar chart and table comparing the five
 boroughs on transaction volume, average sale price, and average price per
 square foot. Manhattan and Brooklyn command visibly higher $/sqft than the
 outer boroughs, while Queens and Staten Island show materially higher
@@ -208,7 +208,7 @@ different $/sqft than elevator co-ops in Manhattan.
 No screenshots or PNG captures are included, because rendering and capturing
 a browser screenshot of the dashboard was not possible in this build
 environment. The dashboard is fully interactive and viewable by opening
-`dashboard/market_dashboard.html` directly in any modern browser — no server
+`dashboard/market_dashboard.html` directly in any modern browser; no server
 or build step required.
 
 ## Repository structure
@@ -234,5 +234,5 @@ nyc-real-estate-market-analysis/
 
 This repository was renamed from its original working title
 (`dubai-real-estate-market-analysis`) to `nyc-real-estate-market-analysis` to
-match the dataset actually used — see the substitution note at the top of
+match the dataset actually used; see the substitution note at the top of
 this README.
