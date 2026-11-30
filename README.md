@@ -1,13 +1,23 @@
 # NYC Real Estate Market Analysis
 
-> **Note on data source:** this project originally targeted Dubai Land Department
-> transaction data; Dubai Pulse was unreachable from the build environment, so
-> NYC Open Data was used instead (see section (b) for the full substitution
-> rationale).
+**Question:** where are New York City prices rising fastest, which neighbourhoods trade the most, and how does price per square foot differ by area and property type?
 
-Independent market research analyzing residential and commercial real estate
-transactions across New York City's five boroughs, using publicly available
-NYC Department of Finance sales records.
+**Result:** 38,902 cleaned sales across 5 boroughs and 254 neighbourhoods, 2018 to 2025, analysed in SQL and shown in one self-contained dashboard. Manhattan and Brooklyn carry the highest price per square foot; Queens and Staten Island trade more often at lower prices. [Live dashboard](https://atharvakanthi.github.io/dashboards/nyc-market.html).
+
+**Run it:**
+
+```bash
+pip install -r requirements.txt
+python run_analysis.py      # runs the six SQL files, then rebuilds dashboard/market_dashboard.html
+```
+
+| Folder | What is in it |
+|---|---|
+| `sql/` | Six queries: load, clean and dedupe, price per sq ft, year on year, top neighbourhoods, ranking |
+| `data/` | A committed sample of the public sales records, with its source |
+| `dashboard/` | The script that builds the dashboard, and the built HTML |
+
+This is independent research on public data, not work for any employer or client. The sections below give the business framing, data source and licence, method and reproduction steps in full.
 
 ## a) Business framing: what question this answers, and for whom
 

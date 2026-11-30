@@ -5,7 +5,7 @@ from plotly.subplots import make_subplots
 import plotly.io as pio
 import os
 
-os.chdir(r"C:\python\nyc-real-estate-market-analysis")
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 con = duckdb.connect()
 con.execute(open("sql/00_load_raw.sql", encoding="utf-8").read())
